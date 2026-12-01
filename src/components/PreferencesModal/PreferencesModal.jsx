@@ -59,7 +59,7 @@ export default function PreferencesModal({
                             value={localDegree}
                             onChange={(e) => setLocalDegree(e.target.value)}
                             onBlur={handleDegreeBlur}
-                            placeholder="Licenciatura en Computación"
+                            placeholder="Licenciatura en Ciencias de la Computación"
                         />
                     </label>
                     <label className="prefs-modal__field">

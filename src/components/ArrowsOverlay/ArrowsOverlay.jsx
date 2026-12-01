@@ -116,7 +116,7 @@ export default function ArrowsOverlay({
             const usable = c.w - 2 * EDGE_PAD;
             const y = isBottom ? c.b : c.t;
             idxList.forEach((ai, i) => {
-                const x = n === 1 ? c.cx : c.l + EDGE_PAD + (usable * i) / (n - 1);
+                const x = (n === 1 || isBottom) ? c.cx : c.l + EDGE_PAD + (usable * i) / (n - 1);
                 if (isBottom) exitPt[ai] = { x, y };
                 else entryPt[ai] = { x, y };
             });
@@ -138,7 +138,7 @@ export default function ArrowsOverlay({
         const arrowsData = arrows.map((arrow, idx) => {
             const ex = exitPt[idx];
             const en = entryPt[idx];
-            if (!ex || !en) return;
+            if (!ex || !en) return null;
 
             const srcRow = getSemesterIndex(arrow.from);
             const tgtRow = getSemesterIndex(arrow.to);
@@ -149,7 +149,7 @@ export default function ArrowsOverlay({
             const isHighlighted = highlightedCourse && (arrow.from === highlightedCourse || arrow.to === highlightedCourse);
 
             // Simple offset to prevent exact overlapping lines, without heavy lane reservation computations
-            const offset = (idx % 6) * 5;
+            const offset = 0;
             let points;
 
             if (rowSpan === 1) {
@@ -215,7 +215,7 @@ export default function ArrowsOverlay({
 
             group.appendChild(path);
             return { group, isHighlighted };
-        });
+        }).filter(Boolean);
 
         // Append to DOM, placing highlighted arrows last so they are drawn on top
         arrowsData.forEach(data => {

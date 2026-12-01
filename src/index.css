@@ -178,7 +178,7 @@ body::before {
 
 #graph {
     position: relative;
-    z-index: 10;
+    z-index: auto;
 }
 
 .graph-container {

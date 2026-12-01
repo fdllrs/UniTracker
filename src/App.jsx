@@ -334,20 +334,6 @@ export default function App() {
 
             <main className="main">
                 <div className={gcClass} ref={containerRef}>
-                    <ArrowsOverlay
-                        allCourses={allCourses}
-                        getEffectiveStatus={getEffectiveStatus}
-                        getSemesterIndex={getSemesterIndex}
-                        highlightedCourse={highlightedCourse}
-                        activeCards={activeCards}
-                        containerRef={containerRef}
-                        editMode={editMode.active}
-                    />
-
-                    {dragLink.dragging && !cardMove.activeDrag && (
-                        <DragArrow dragging={dragLink.dragging} containerRef={containerRef} />
-                    )}
-
                     <div id="graph">
                         {studyPlan.years.map((year) => (
                             <div key={`year-${year.year}`} className="year-block">
@@ -393,6 +379,20 @@ export default function App() {
                             </button>
                         )}
                     </div>
+
+                    <ArrowsOverlay
+                        allCourses={allCourses}
+                        getEffectiveStatus={getEffectiveStatus}
+                        getSemesterIndex={getSemesterIndex}
+                        highlightedCourse={highlightedCourse}
+                        activeCards={activeCards}
+                        containerRef={containerRef}
+                        editMode={editMode.active}
+                    />
+
+                    {dragLink.dragging && !cardMove.activeDrag && (
+                        <DragArrow dragging={dragLink.dragging} containerRef={containerRef} />
+                    )}
                 </div>
             </main>
 
